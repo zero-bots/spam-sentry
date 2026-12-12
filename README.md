@@ -1,7 +1,7 @@
 # Spam Sentry
 
 **Bot-spam triage for GitHub issues and pull requests, built on the OpenMinion 0.1 Python SDK.**
-Cortensor Hackathon #5 entry · [demo video (1:43)](demo/spam-sentry-demo.mp4)
+Cortensor Hackathon #5 entry · **[sentry.zerobots.network](https://sentry.zerobots.network)** · [demo video (1:43)](demo/spam-sentry-demo.mp4) · [submission PR](https://github.com/cortensor/community-projects/pull/170)
 
 Airdrop bait, copy-paste issues from fresh accounts and waves of "Update README.md" pull requests cost maintainers time every week. Spam Sentry reads the newest issues and PRs of a repo, scores each one with signals a person can check, and has an OpenMinion agent write a short note saying what to look at first.
 
@@ -82,6 +82,10 @@ pytest -q
 - `tests/test_signals.py` covers the scoring and the report.
 - `tests/test_agent.py` runs the real `openminion.Agent` with the credential-free `echo` provider. It checks the SDK wiring, the session id and the retry path.
 - `tools/reliability.py N` runs N single-attempt agent turns against the local model and counts the outcomes.
+
+## Website
+
+`docs/` is the static site at https://sentry.zerobots.network. `python tools/site_data.py` rebuilds `docs/data/reports.json` from the report files in `runs/`, so the site shows only real output.
 
 ## Results
 

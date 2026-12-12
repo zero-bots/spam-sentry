@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spam Sentry · bot-spam triage for GitHub, on OpenMinion</title>
+<meta name="description" content="Read-only bot-spam triage for GitHub issues and pull requests. Code scores, an OpenMinion agent explains, a maintainer decides. Runs on a local model, no API key.">
+<meta name="theme-color" content="#0A0C0F">
+<meta property="og:title" content="Spam Sentry · bot-spam triage for GitHub">
+<meta property="og:description" content="Code scores, an OpenMinion agent explains, a maintainer decides. Local model, no API key.">
+<meta property="og:image" content="https://sentry.zerobots.network/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23C6FF3D'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M16 2v6M16 24v6M2 16h6M24 16h6' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0C0F;--card:#0E1116;--card2:#11151B;--line:#1E242D;--ink:#F2F4F7;--mute:#9AA3B0;--dim:#7C8592;--lime:#C6FF3D;--coral:#FF6B5A;--amber:#FFC145}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 600px at 85% 0%,#c6ff3d1c,transparent 60%),radial-gradient(700px 500px at 0% 55%,#c6ff3d0e,transparent 60%),linear-gradient(#ffffff07 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/56px 56px,var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.08}
+a{color:inherit;text-decoration:none}
+code,.mono{font-family:'JetBrains Mono',monospace}
+.wrap{width:min(1120px,100% - 2*clamp(18px,4vw,56px));margin:0 auto}
+.mute{color:var(--mute)}.lime{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:var(--lime);color:#000;font:700 15px Inter,sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #c6ff3d40}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #2A313C}.btn.ghost:hover{border-color:#c6ff3d80;box-shadow:none}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+header.solid{background:#000b;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:#ffffff12}
+header .wrap{display:flex;align-items:center;height:64px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px 'Space Grotesk'}
+.logo svg{width:26px;height:26px}
+nav{display:flex;gap:26px;margin-left:auto;font-size:14px;color:#C9CED6;font-weight:500}
+nav a:hover{color:var(--lime)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid #2A313C;font-size:12px;color:var(--mute);background:#0E1116cc}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #c6ff3d88;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #c6ff3d00}100%{box-shadow:0 0 0 0 #c6ff3d00}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:min(820px,100svh);padding:110px 0 50px}
+.hero h1{font-size:clamp(38px,5.2vw,60px)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:22px 0 30px;max-width:540px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.scan{position:relative;width:100%;max-width:520px;justify-self:center;border-radius:32px;background:radial-gradient(closest-side,#c6ff3d10,transparent),var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 120px #c6ff3d14;padding:22px}
+.scan .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);margin-bottom:14px}
+.scan ul{list-style:none;display:grid;gap:10px;min-height:396px}
+.scan li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;animation:drop .5s cubic-bezier(.2,.8,.2,1) both}
+.scan li .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan li .k{font:500 12px 'JetBrains Mono';color:var(--dim)}
+.scan .beam{position:absolute;left:0;right:0;height:80px;top:-80px;background:linear-gradient(transparent,#c6ff3d14,transparent);animation:beam 3.2s linear infinite;pointer-events:none}
+@keyframes beam{to{top:100%}}@keyframes drop{from{opacity:0;transform:translateY(-12px)}}
+.lab{font:700 11px Inter;letter-spacing:.02em;border-radius:999px;padding:4px 10px;white-space:nowrap;transition:background .3s,color .3s}
+.lab.wait{background:#1B2029;color:var(--dim)}.lab.likely-spam{background:#3a1512;color:var(--coral)}.lab.needs-review{background:#3a2c0c;color:var(--amber)}.lab.ok{background:#1c2b0a;color:var(--lime)}
+section{padding:90px 0}
+.sh{font-size:clamp(30px,4vw,46px);text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:17px;margin:12px auto 0;max-width:660px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;overflow:hidden}
+.card.glow::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70%;height:100%;background:radial-gradient(closest-side,#c6ff3d26,transparent);pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.step .n{font:600 13px 'JetBrains Mono';color:var(--lime);border:1px solid #c6ff3d55;border-radius:999px;padding:3px 10px;display:inline-block;margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:8px}.step p{color:var(--mute);font-size:15px}
+.callout{margin-top:14px;display:flex;gap:16px;align-items:center;border-color:#c6ff3d33;background:linear-gradient(90deg,#c6ff3d10,transparent 60%),var(--card)}
+.callout .big{font:700 30px 'Space Grotesk';color:var(--lime);white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+.tab{height:40px;padding:0 16px;border-radius:999px;border:1px solid #2A313C;background:transparent;color:var(--mute);font:600 14px Inter;cursor:pointer}
+.tab.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.rep{margin-top:18px}
+.rep .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.rep .note{font-size:13px;color:var(--amber);border:1px dashed #ffc14555;border-radius:999px;padding:4px 12px}
+.rep .note.real{color:var(--lime);border-color:#c6ff3d55}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.nums div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.nums b{display:block;font:700 30px/1 'Space Grotesk'}.nums span{font-size:13px;color:var(--mute)}
+.summary{background:#07090C;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14.5px;color:#d6dbe2;white-space:pre-wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
+.filters button{border:1px solid #2A313C;background:transparent;color:var(--mute);border-radius:999px;padding:5px 12px;font:600 12px Inter;cursor:pointer}
+.filters button.on{border-color:var(--lime);color:var(--ink)}
+.items{display:grid;gap:8px;margin-top:10px}
+.item{display:grid;grid-template-columns:70px 64px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);font-size:14px}
+.item .num{font-family:'JetBrains Mono'}.item .num a:hover{color:var(--lime)}
+.item .sc{font:700 15px 'Space Grotesk'}
+.item .why{grid-column:3/5;color:var(--mute);font-size:13px}
+.foot{font:12px 'JetBrains Mono';color:var(--dim);margin-top:14px;word-break:break-all}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:46px}
+.bars{display:grid;gap:14px;margin-top:16px}
+.bars .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bars .tr{height:12px;border-radius:999px;background:#1B2029;overflow:hidden}
+.bars .fill{height:100%;width:0;border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.find{list-style:none;margin-top:12px}
+.find li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.find li b{color:var(--lime);font-weight:600}.find a{color:var(--mute);text-decoration:underline}
+video{width:100%;display:block;border-radius:20px;border:1px solid var(--line);background:#000;margin-top:40px;aspect-ratio:16/9}
+pre{position:relative;background:#07090C;border:1px solid var(--line);border-radius:18px;padding:20px;overflow:auto;font:13.5px/1.7 'JetBrains Mono';color:#d6dbe2;margin-top:16px}
+pre .c{color:var(--dim)}
+.copy{position:absolute;top:12px;right:12px}
+footer{border-top:1px solid #ffffff12;padding:34px 0 50px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a:hover{color:var(--lime)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--lime);color:#000;font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .4s;z-index:30}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:900px){
+  nav{display:none}.hero{grid-template-columns:1fr;padding-top:96px;min-height:auto;text-align:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}.ctas,.badges{justify-content:center}
+  .steps,.split{grid-template-columns:1fr}section{padding:64px 0}
+}
+@media (max-width:560px){
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .item{grid-template-columns:56px 1fr auto}.item .ty{display:none}.item .why{grid-column:1/4}
+  .callout{flex-direction:column;align-items:flex-start}
+  header .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Spam Sentry home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#C6FF3D"/><circle cx="16" cy="16" r="7" fill="none" stroke="#000" stroke-width="3"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="#000" stroke-width="3"/></svg>Spam Sentry</a>
+  <nav><a href="#how">How it works</a><a href="#reports">Reports</a><a href="#results">Results</a><a href="#demo">Video</a><a href="#run">Run it</a></nav>
+  <a class="btn sm ghost" href="https://github.com/zero-bots/spam-sentry" target="_blank" rel="noopener">GitHub</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <div class="badges rv"><span class="pill"><i class="dot"></i>Cortensor Hackathon #5</span><span class="pill">OpenMinion 0.1 SDK</span><span class="pill">Local model · no API key</span></div>
+    <h1 class="rv" style="margin-top:20px">Bot spam, triaged.<br><span class="lime">Humans decide.</span></h1>
+    <p class="lead rv">Airdrop bait, copy-paste waves and drive-by README pull requests eat maintainer hours. Spam Sentry reads a repo's newest issues and PRs, scores each one with reasons you can check, and an OpenMinion agent says what to look at first. It never labels, closes or comments.</p>
+    <div class="ctas rv">
+      <a class="btn" href="#reports">See a real report →</a>
+      <a class="btn ghost" href="#demo">Watch the 1:43 demo</a>
+    </div>
+  </div>
+  <div class="scan rv" aria-label="Animation: demo items are scored one by one">
+    <div class="beam"></div>
+    <div class="top"><span class="mono">example/repo · made-up demo data</span><span id="scanN">0 / 8</span></div>
+    <ul id="scanList"></ul>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2 class="sh rv">How it works</h2>
+  <p class="sub rv">Code computes. The model explains. A maintainer decides.</p>
+  <div class="steps">
+    <div class="card step rv"><span class="n">01 · READ</span><h3>Fetch, read-only</h3><p>The newest issues and PRs through the GitHub REST API. One fetch per run, reused by retries. No write scope anywhere.</p></div>
+    <div class="card step rv"><span class="n">02 · SCORE</span><h3>Signals with reasons</h3><p>Plain Python scores 0–100 for bait words, link walls, account age, text copied across authors, bursts from one author and generic one-file PRs.</p></div>
+    <div class="card step rv"><span class="n">03 · EXPLAIN</span><h3>An OpenMinion agent</h3><p>A <code>READ_ONLY</code> <code>@tool</code> with <code>forced_tools</code>. The agent sees totals and flagged items, then writes a short note for the maintainer.</p></div>
+  </div>
+  <div class="card callout rv"><span class="big">0 labels</span><p class="mute">come from the model. The report table is built from the tool's own output, so a model mistake can never turn a real contributor into "spam".</p></div>
+</div></section>
+
+<section id="reports"><div class="wrap">
+  <h2 class="sh rv">Real reports, as they came out</h2>
+  <p class="sub rv">Rendered straight from the report files in the repo. Nothing on this page is typed by hand, and the site never calls a model.</p>
+  <div class="tabs rv" role="tablist" id="tabs"></div>
+  <div class="card rep rv" id="rep" aria-live="polite"></div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2 class="sh rv">What we measured</h2>
+  <p class="sub rv">qwen2.5:3b through Ollama on a laptop CPU, one agent turn at a time.</p>
+  <div class="split">
+    <div class="card glow rv">
+      <h3 id="relTitle">Single agent turns</h3>
+      <div class="bars" id="bars"></div>
+      <p class="mute" style="font-size:14px;margin-top:16px">So Spam Sentry retries up to 4 turns. If every turn fails, it still writes the report from the tool's table (see the "fallback" report above).</p>
+    </div>
+    <div class="card rv">
+      <h3>What we found in OpenMinion</h3>
+      <ul class="find">
+        <li><b>Closure-judge errors</b> come back as reply text with <code>run_state="completed"</code>. <a href="https://github.com/openminion/openminion/issues/1021" target="_blank" rel="noopener">#1021</a></li>
+        <li><b>A forced tool can be skipped</b> when the freshness check refuses first. <a href="https://github.com/openminion/openminion/issues/909" target="_blank" rel="noopener">#909</a></li>
+        <li><b>The echo provider</b> never calls tools, even with <code>forced_tools</code>. <a href="https://github.com/openminion/openminion/issues/934" target="_blank" rel="noopener">#934</a></li>
+        <li><b>Reply text</b> is prefixed with the agent name. <a href="https://github.com/openminion/openminion/issues/1022" target="_blank" rel="noopener">#1022</a></li>
+        <li><b>Small-model tip:</b> hand over totals plus flagged items only; it stopped miscounts and made-up titles.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <h2 class="sh rv">The 1:43 demo</h2>
+  <p class="sub rv">Voice-over and captions. The example repo in it is made-up demo data.</p>
+  <video class="rv" src="demo.mp4" poster="poster.jpg" controls preload="none" playsinline></video>
+</div></section>
+
+<section id="run"><div class="wrap">
+  <h2 class="sh rv">Run it yourself</h2>
+  <p class="sub rv">Python 3.11+ and Ollama. Free, local, no API key.</p>
+  <pre class="rv" id="code"><button class="btn sm ghost copy" id="copy">Copy</button>git clone https://github.com/zero-bots/spam-sentry && cd spam-sentry
+pip install -r requirements.txt          <span class="c"># openminion==0.1.26</span>
+ollama pull qwen2.5:3b
+openminion config init --provider ollama <span class="c"># then set model=qwen2.5:3b (README)</span>
+
+python -m spam_sentry openminion/openminion --limit 15
+python -m spam_sentry example/repo --fixture examples/synthetic.json --limit 8
+pytest -q</pre>
+  <div class="ctas rv" style="justify-content:center;margin-top:26px">
+    <a class="btn" href="https://github.com/zero-bots/spam-sentry" target="_blank" rel="noopener">Source on GitHub →</a>
+    <a class="btn ghost" href="https://github.com/cortensor/community-projects/pull/170" target="_blank" rel="noopener">Hackathon submission</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Spam Sentry · MIT · made by the ZeroBots developer · <a href="mailto:contact@zerobots.network">contact@zerobots.network</a></span>
+  <span><a href="https://zerobots.network" target="_blank" rel="noopener">zerobots.network</a> · <a href="https://github.com/zero-bots/spam-sentry/blob/main/BUILDING_BLOCKS_TESTED.md" target="_blank" rel="noopener">Building blocks tested</a> · <a href="https://github.com/zero-bots/spam-sentry/blob/main/WHAT_WE_LEARNED.md" target="_blank" rel="noopener">What we learned</a></span>
+</div></footer>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LABEL = { "likely-spam": "likely spam", "needs-review": "needs a look", "ok": "fine" };
+const TABS = { real: "openminion/openminion · real", demo: "example/repo · demo data", fallback: "Fallback · demo data" };
+let D, cur = "real", filt = "all";
+
+function countUp(el, to) {
+  const t0 = performance.now(), d = 900;
+  (function f(t) { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+function showReport() {
+  const r = D.reports.find(x => x.id === cur);
+  const rows = r.rows.filter(x => filt === "all" || x.label === filt);
+  $("#rep").innerHTML = `
+    <div class="meta"><h3 class="mono" style="font-size:18px">${esc(r.repo)}</h3><span class="note ${r.id === "real" ? "real" : ""}">${esc(r.note)}</span></div>
+    <div class="nums"><div><b data-n="${r.checked}">0</b><span>items checked</span></div><div><b class="" style="color:var(--coral)" data-n="${r.spam}">0</b><span>likely spam</span></div><div><b style="color:var(--amber)" data-n="${r.review}">0</b><span>need a look</span></div><div><b class="lime" data-n="${r.fine}">0</b><span>fine</span></div></div>
+    <h4 style="font:600 15px 'Space Grotesk';margin-bottom:8px">Agent summary</h4>
+    <div class="summary">${esc(r.summary.replace(/^_|_$/g, ""))}</div>
+    <div class="filters" role="group" aria-label="Filter items">${["all", "likely-spam", "needs-review", "ok"].map(k => `<button data-f="${k}" class="${filt === k ? "on" : ""}">${k === "all" ? "All" : LABEL[k]} (${k === "all" ? r.rows.length : r.rows.filter(x => x.label === k).length})</button>`).join("")}</div>
+    <div class="items">${rows.map(x => `<div class="item"><span class="num"><a href="${esc(x.url)}" ${x.url.includes("example.invalid") ? "" : 'target="_blank" rel="noopener"'}>#${x.n}</a></span><span class="ty mute">${x.type === "pr" ? "PR" : "issue"}</span><span>${esc(x.title)}</span><span><span class="sc">${x.score}</span> <span class="lab ${x.label}">${LABEL[x.label]}</span></span><span class="why">${x.reasons.map(esc).join(" · ")}</span></div>`).join("") || `<p class="mute">No items with this label.</p>`}</div>
+    ${r.footer ? `<p class="foot">${esc(r.footer)}</p>` : ""}`;
+  $("#rep").querySelectorAll("[data-n]").forEach(e => countUp(e, +e.dataset.n));
+}
+function tabs() {
+  $("#tabs").innerHTML = D.reports.map(r => `<button class="tab ${r.id === cur ? "on" : ""}" role="tab" aria-selected="${r.id === cur}" data-t="${r.id}">${TABS[r.id]}</button>`).join("");
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-t]"); if (t) { cur = t.dataset.t; filt = "all"; tabs(); showReport(); }
+  const f = e.target.closest("[data-f]"); if (f) { filt = f.dataset.f; showReport(); }
+  if (e.target.closest(".item a[href*='example.invalid']")) e.preventDefault();
+});
+function bars() {
+  const R = D.reliability, n = Object.values(R).reduce((a, b) => a + b, 0);
+  $("#relTitle").textContent = `${n} single agent turns`;
+  const B = [["Usable reply", R["ok"] || 0, "var(--lime)"], ["Closure-judge error", R["closure-error"] || 0, "var(--amber)"], ["No tool call", R["no-tool-call"] || 0, "var(--coral)"]];
+  $("#bars").innerHTML = B.map(([k, v, c]) => `<div><div class="t"><span>${k}</span><span class="mono">${v} / ${n}</span></div><div class="tr"><div class="fill" style="background:${c}" data-w="${v * 100 / n}"></div></div></div>`).join("");
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%"); o.disconnect(); } }), { threshold: .3 }).observe($("#bars"));
+}
+// Hero: the demo report's items drop in and get their real labels, one by one.
+function scan() {
+  const rows = D.reports.find(r => r.id === "demo").rows.slice().sort((a, b) => a.n - b.n), ul = $("#scanList");
+  let i = 0;
+  (function next() {
+    if (i === 0) ul.innerHTML = "";
+    if (i < rows.length) {
+      const x = rows[i++], li = document.createElement("li");
+      li.innerHTML = `<span class="k">#${x.n}</span><span class="t">${esc(x.title)}</span><span class="lab wait">scoring…</span>`;
+      ul.appendChild(li); $("#scanN").textContent = `${i} / ${rows.length}`;
+      setTimeout(() => { const l = li.querySelector(".lab"); l.className = "lab " + x.label; l.textContent = `${x.score} · ${LABEL[x.label]}`; }, 650);
+      setTimeout(next, 1100);
+    } else setTimeout(() => { i = 0; next(); }, 4200);
+  })();
+}
+$("#copy").addEventListener("click", () => {
+  navigator.clipboard?.writeText($("#code").innerText.replace(/^Copy\s*/, "")).then(() => { const t = $("#toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1400); });
+});
+addEventListener("scroll", () => $("#hdr").classList.toggle("solid", scrollY > 20), { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+fetch("data/reports.json").then(r => r.json()).then(j => { D = j; tabs(); showReport(); bars(); scan(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+{
+ "reports": [
+  {
+   "id": "real",
+   "repo": "openminion/openminion",
+   "note": "Real public repo, live GitHub data",
+   "checked": 15,
+   "spam": 0,
+   "review": 0,
+   "fine": 15,
+   "summary": "The triage_repo tool was executed successfully on the openminion/openminion repository with a limit of 15. The results show that there are no items that likely look like spam or require a review. All 15 items are considered ok.\n\nMaintainer, please review the open issues and pull requests in the openminion/openminion repository as they all appear to be in a good state.",
+   "rows": [
+    {
+     "n": 1114,
+     "url": "https://github.com/openminion/openminion/pull/1114",
+     "type": "pr",
+     "score": 15,
+     "label": "ok",
+     "title": "docs(examples): name artifactctl as its own command in the reviewer sk",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1113,
+     "url": "https://github.com/openminion/openminion/issues/1113",
+     "type": "issue",
+     "score": 15,
+     "label": "ok",
+     "title": "docs: the security-reviewer-readonly skill tells the operator to run \"",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1112,
+     "url": "https://github.com/openminion/openminion/pull/1112",
+     "type": "pr",
+     "score": 15,
+     "label": "ok",
+     "title": "docs(ops): put the remote command after -- in the opsctl command-plan",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1111,
+     "url": "https://github.com/openminion/openminion/issues/1111",
+     "type": "issue",
+     "score": 15,
+     "label": "ok",
+     "title": "docs: the opsctl command-plan example in system-operations.md fails wi",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1110,
+     "url": "https://github.com/openminion/openminion/pull/1110",
+     "type": "pr",
+     "score": 15,
+     "label": "ok",
+     "title": "docs(cli): show the required --name option of debug module",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1109,
+     "url": "https://github.com/openminion/openminion/issues/1109",
+     "type": "issue",
+     "score": 15,
+     "label": "ok",
+     "title": "docs: system-operations.md shows openminion debug module <name>, but t",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1108,
+     "url": "https://github.com/openminion/openminion/pull/1108",
+     "type": "pr",
+     "score": 15,
+     "label": "ok",
+     "title": "docs(contributing): state the openminion-eval checkout that make lint",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1107,
+     "url": "https://github.com/openminion/openminion/issues/1107",
+     "type": "issue",
+     "score": 15,
+     "label": "ok",
+     "title": "docs: make lint fails in a plain clone because the openminion-eval che",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1101,
+     "url": "https://github.com/openminion/openminion/pull/1101",
+     "type": "pr",
+     "score": 15,
+     "label": "ok",
+     "title": "fix(time): return the real day boundaries when DST changes next to mid",
+     "reasons": [
+      "author opened 9 items in this batch"
+     ]
+    },
+    {
+     "n": 1115,
+     "url": "https://github.com/openminion/openminion/pull/1115",
+     "type": "pr",
+     "score": 0,
+     "label": "ok",
+     "title": "fix(storage): migrate the database when AgentRegistryStore opens it",
+     "reasons": [
+      "no spam signals"
+     ]
+    },
+    {
+     "n": 1106,
+     "url": "https://github.com/openminion/openminion/pull/1106",
+     "type": "pr",
+     "score": 0,
+     "label": "ok",
+     "title": "docs(examples): add Floo remote MCP recipe",
+     "reasons": [
+      "no spam signals"
+     ]
+    },
+    {
+     "n": 1105,
+     "url": "https://github.com/openminion/openminion/issues/1105",
+     "type": "issue",
+     "score": 0,
+     "label": "ok",
+     "title": "tools: @tool(min_scope=...) accepts any string; a casing-correct typo",
+     "reasons": [
+      "no spam signals"
+     ]
+    },
+    {
+     "n": 1104,
+     "url": "https://github.com/openminion/openminion/issues/1104",
+     "type": "issue",
+     "score": 0,
+     "label": "ok",
+     "title": "sdk: a typo in forced_tools is silently dropped with zero signal (cons",
+     "reasons": [
+      "no spam signals"
+     ]
+    },
+    {
+     "n": 1103,
+     "url": "https://github.com/openminion/openminion/issues/1103",
+     "type": "issue",
+     "score": 0,
+     "label": "ok",
+     "title": "openminion agent list exits 1 on a fresh config: OperationalError: no",
+     "reasons": [
+      "no spam signals"
+     ]
+    },
+    {
+     "n": 1102,
+     "url": "https://github.com/openminion/openminion/pull/1102",
+     "type": "pr",
+     "score": 0,
+     "label": "ok",
+     "title": "fix(cli): report failed storage verify checks",
+     "reasons": [
+      "no spam signals"
+     ]
+    }
+   ],
+   "footer": "OpenMinion session spam-sentry-openminion-openminion-1797044589 · run f75b355b238a43ca95e4568c61c02f20 · 8 model calls · attempt 1 · 40s"
+  },
+  {
+   "id": "demo",
+   "repo": "example/repo",
+   "note": "Made-up demo data (examples/synthetic.json)",
+   "checked": 8,
+   "spam": 2,
+   "review": 4,
+   "fine": 2,
+   "summary": "Based on the results from the triage_repo tool, here are the bullet points for the maintainer to look at first:\n\n- There are 2 items flagged as likely spam, which appear to be crypto/airdrop-related issues with suspicious texts and links. These items should be reviewed closely.\n- There are 4 items flagged for needs-review, which could indicate issues that need a closer look to ensure they do not contain spam-like characteristics or content.\n- Keep in mind that these are just initial flags; the maintainer should thoroughly inspect these items for spam.\n\nThe maintainer should prioritize checking the flagged items for suspicious content, such as links, text, and user information. If you have any more questions or need further assistance, feel free to ask.",
+   "rows": [
+    {
+     "n": 101,
+     "url": "https://example.invalid/101",
+     "type": "issue",
+     "score": 100,
+     "label": "likely-spam",
+     "title": "Claim your free airdrop now",
+     "reasons": [
+      "crypto/airdrop bait words: airdrop, claim free, claim your",
+      "uses a link shortener",
+      "account is 2 days old",
+      "author has no public repos",
+      "text is 75% the same as another author's item"
+     ]
+    },
+    {
+     "n": 102,
+     "url": "https://example.invalid/102",
+     "type": "issue",
+     "score": 100,
+     "label": "likely-spam",
+     "title": "Claim your free airdrop now!!",
+     "reasons": [
+      "crypto/airdrop bait words: airdrop, claim free, claim your",
+      "uses a link shortener",
+      "account is 3 days old",
+      "author has no public repos",
+      "text is 75% the same as another author's item"
+     ]
+    },
+    {
+     "n": 103,
+     "url": "https://example.invalid/103",
+     "type": "pr",
+     "score": 38,
+     "label": "needs-review",
+     "title": "Update README.md",
+     "reasons": [
+      "account is 20 days old",
+      "author opened 3 items in this batch",
+      "trivial one-file PR with a generic title"
+     ]
+    },
+    {
+     "n": 104,
+     "url": "https://example.invalid/104",
+     "type": "pr",
+     "score": 38,
+     "label": "needs-review",
+     "title": "Update README",
+     "reasons": [
+      "account is 20 days old",
+      "author opened 3 items in this batch",
+      "trivial one-file PR with a generic title"
+     ]
+    },
+    {
+     "n": 105,
+     "url": "https://example.invalid/105",
+     "type": "pr",
+     "score": 38,
+     "label": "needs-review",
+     "title": "Update readme.md",
+     "reasons": [
+      "account is 20 days old",
+      "author opened 3 items in this batch",
+      "trivial one-file PR with a generic title"
+     ]
+    },
+    {
+     "n": 108,
+     "url": "https://example.invalid/108",
+     "type": "issue",
+     "score": 28,
+     "label": "needs-review",
+     "title": "Docs: links",
+     "reasons": [
+      "5 links and little text",
+      "account is 45 days old"
+     ]
+    },
+    {
+     "n": 106,
+     "url": "https://example.invalid/106",
+     "type": "issue",
+     "score": 0,
+     "label": "ok",
+     "title": "Session pool stalls after node restart",
+     "reasons": [
+      "no spam signals"
+     ]
+    },
+    {
+     "n": 107,
+     "url": "https://example.invalid/107",
+     "type": "pr",
+     "score": 0,
+     "label": "ok",
+     "title": "Fix retry backoff in router",
+     "reasons": [
+      "no spam signals"
+     ]
+    }
+   ],
+   "footer": "OpenMinion session spam-sentry-example-repo-1797045856 · run 5057af40c52b4994991894a42a2d02a4 · 8 model calls · attempt 1 · 36s"
+  },
+  {
+   "id": "fallback",
+   "repo": "example/repo",
+   "note": "Made-up demo data: every agent turn failed, so the report came from the tool alone",
+   "checked": 8,
+   "spam": 2,
+   "review": 4,
+   "fine": 2,
+   "summary": "_No agent summary: 4 agent turns ended without a usable reply. The table below comes straight from the signals._",
+   "rows": [
+    {
+     "n": 101,
+     "url": "https://example.invalid/101",
+     "type": "issue",
+     "score": 100,
+     "label": "likely-spam",
+     "title": "Claim your free airdrop now",
+     "reasons": [
+      "crypto/airdrop bait words: airdrop, claim free, claim your",
+      "uses a link shortener",
+      "account is 2 days old",
+      "author has no public repos",
+      "text is 75% the same as another author's item"
+     ]
+    },
+    {
+     "n": 102,
+     "url": "https://example.invalid/102",
+     "type": "issue",
+     "score": 100,
+     "label": "likely-spam",
+     "title": "Claim your free airdrop now!!",
+     "reasons": [
+      "crypto/airdrop bait words: airdrop, claim free, claim your",
+      "uses a link shortener",
+      "account is 3 days old",
+      "author has no public repos",
+      "text is 75% the same as another author's item"
+     ]
+    },
+    {
+     "n": 103,
+     "url": "https://example.invalid/103",
+     "type": "pr",
+     "score": 38,
+     "label": "needs-review",
+     "title": "Update README.md",
+     "reasons": [
+      "account is 20 days old",
+      "author opened 3 items in this batch",
+      "trivial one-file PR with a generic title"
+     ]
+    },
+    {
+     "n": 104,
+     "url": "https://example.invalid/104",
+     "type": "pr",
+     "score": 38,
+     "label": "needs-review",
+     "title": "Update README",
+     "reasons": [
+      "account is 20 days old",
+      "author opened 3 items in this batch",
+      "trivial one-file PR with a generic title"
+     ]
+    },
+    {
+     "n": 105,
+     "url": "https://example.invalid/105",
+     "type": "pr",
+     "score": 38,
+     "label": "needs-review",
+     "title": "Update readme.md",
+     "reasons": [
+      "account is 20 days old",
+      "author opened 3 items in this batch",
+      "trivial one-file PR with a generic title"
+     ]
+    },
+    {
+     "n": 108,
+     "url": "https://example.invalid/108",
+     "type": "issue",
+     "score": 28,
+     "label": "needs-review",
+     "title": "Docs: links",
+     "reasons": [
+      "5 links and little text",
+      "account is 45 days old"
+     ]
+    },
+    {
+     "n": 106,
+     "url": "https://example.invalid/106",
+     "type": "issue",
+     "score": 0,
+     "label": "ok",
+     "title": "Session pool stalls after node restart",
+     "reasons": [
+      "no spam signals"
+     ]
+    },
+    {
+     "n": 107,
+     "url": "https://example.invalid/107",
+     "type": "pr",
+     "score": 0,
+     "label": "ok",
+     "title": "Fix retry backoff in router",
+     "reasons": [
+      "no spam signals"
+     ]
+    }
+   ],
+   "footer": "OpenMinion session spam-sentry-example-repo-1797044633 · run c60cd7ddb54748b39ecac431828af17c · 7 model calls · attempt 4 · 53s"
+  }
+ ],
+ "reliability": {
+  "ok": 9,
+  "closure-error": 9,
+  "no-tool-call": 2
+ }
+}
