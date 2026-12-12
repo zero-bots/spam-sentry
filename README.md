@@ -1,7 +1,7 @@
 # Spam Sentry
 
 **Bot-spam triage for GitHub issues and pull requests, built on the OpenMinion 0.1 Python SDK.**
-Cortensor Hackathon #5 entry.
+Cortensor Hackathon #5 entry · [demo video (1:43)](demo/spam-sentry-demo.mp4)
 
 Airdrop bait, copy-paste issues from fresh accounts and waves of "Update README.md" pull requests cost maintainers time every week. Spam Sentry reads the newest issues and PRs of a repo, scores each one with signals a person can check, and has an OpenMinion agent write a short note saying what to look at first.
 
