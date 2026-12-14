@@ -1,5 +1,7 @@
 # Spam Sentry
 
+[![tests](https://github.com/zero-bots/spam-sentry/actions/workflows/test.yml/badge.svg)](https://github.com/zero-bots/spam-sentry/actions/workflows/test.yml)
+
 **Bot-spam triage for GitHub issues and pull requests, built on the OpenMinion 0.1 Python SDK.**
 Cortensor Hackathon #5 entry · **[sentry.zerobots.network](https://sentry.zerobots.network)** · [demo video (1:43)](demo/spam-sentry-demo.mp4) · [submission PR](https://github.com/cortensor/community-projects/pull/170)
 
@@ -16,6 +18,21 @@ The output is a Markdown report (`report.md`) with:
 - a summary from the agent,
 - one row per item with score, label (`likely-spam`, `needs-review`, `ok`) and the reasons,
 - the OpenMinion session id, run id, number of model calls, attempt number and run time.
+
+## Judge in 60 seconds
+
+| What to check | Where |
+|---|---|
+| It runs on a real model, no key | [`runs/`](runs/): reports and raw stdout from Ollama `qwen2.5:3b` on a laptop CPU, including a run on `cortensor/community-projects` itself |
+| It is useful on a live repo, without false alarms | [`runs/cortensor-report.md`](runs/cortensor-report.md): the 20 newest Hackathon #5 PRs in `cortensor/community-projects` (15/12/2026, attempt 1, 116 s), 0 flagged. Every one was a real entry; new accounts got a few points but stayed under the threshold. Also [`runs/openminion-report.md`](runs/openminion-report.md) |
+| It catches spam | [`runs/synthetic-report.md`](runs/synthetic-report.md) on 8 made-up items ([`examples/synthetic.json`](examples/synthetic.json)) |
+| Real OpenMinion SDK use | [`spam_sentry/agent.py`](spam_sentry/agent.py) (61 lines): `Agent`, `@tool(min_scope="READ_ONLY", idempotent=True)`, `forced_tools`, `session_id`, `AgentRunResult.metadata` |
+| Tests | `pytest -q` (10 tests, real `Agent` with the `echo` provider); CI badge above |
+| SDK findings, with upstream issue links | [BUILDING_BLOCKS_TESTED.md](BUILDING_BLOCKS_TESTED.md) |
+| Measured reliability | 20 single turns: 9 usable, 9 closure-judge errors, 2 with no tool call ([`runs/reliability-batch*.txt`](runs/)) |
+| Demo | [demo video (1:43)](demo/spam-sentry-demo.mp4) |
+
+Fastest check, no model and no key: `pip install -r requirements.txt && pytest -q && python -m spam_sentry example/repo --fixture examples/synthetic.json --no-agent`
 
 ## How it works
 
