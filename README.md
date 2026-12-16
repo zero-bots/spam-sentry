@@ -1,3 +1,5 @@
+<img src="docs/logo-512.png" width="96" alt="Spam Sentry logo">
+
 # Spam Sentry
 
 [![tests](https://github.com/zero-bots/spam-sentry/actions/workflows/test.yml/badge.svg)](https://github.com/zero-bots/spam-sentry/actions/workflows/test.yml)
